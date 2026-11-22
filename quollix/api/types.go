@@ -86,6 +86,7 @@ type User struct {
 	SetPasswordToken               string
 	SetPasswordTokenExpirationDate time.Time
 	CreationDate                   time.Time
+	LastBlogCheck                  time.Time
 }
 
 func (u *User) IsPasswordSet() bool {
