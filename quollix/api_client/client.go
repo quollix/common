@@ -35,6 +35,7 @@ type QuollixClient struct {
 	AppAccess      *AppAccessClient
 	AppMaintainers *AppMaintainersClient
 	Email          *EmailClient
+	Blog           *BlogClient
 	Groups         *GroupsClient
 	OidcProviders  *OidcAuthProvidersClient
 	OidcClients    *OidcRelyingPartiesClient
@@ -70,6 +71,7 @@ func NewQuollixClientWithParent(parent *u.ComponentClient) *QuollixClient {
 	client.AppAccess = &AppAccessClient{quollix: client}
 	client.AppMaintainers = &AppMaintainersClient{quollix: client}
 	client.Email = &EmailClient{quollix: client}
+	client.Blog = &BlogClient{quollix: client}
 	client.Groups = &GroupsClient{quollix: client}
 	client.OidcProviders = &OidcAuthProvidersClient{quollix: client}
 	client.OidcClients = &OidcRelyingPartiesClient{quollix: client}

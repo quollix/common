@@ -49,12 +49,13 @@ type PathsType struct {
 	WebResourcesVendorJs      string
 	WebResourcesVendorFonts   string
 
-	BackendApi            string
-	BackendSecret         string
-	BackendSignIn         string
-	BackendResetTestState string
-	BackendCheckAuth      string
-	BackendHealth         string
+	BackendApi             string
+	BackendSecret          string
+	BackendSignIn          string
+	BackendResetTestState  string
+	BackendCheckAuth       string
+	BackendHealth          string
+	BackendBlogMarkChecked string
 
 	BackendUsers                      string
 	BackendUsersSignOut               string
@@ -166,7 +167,7 @@ type PathsType struct {
 	BackendEmailResetInvitationTemplate string
 	BackendEmailReadBroadcastTemplate   string
 	BackendEmailSaveBroadcastTemplate   string
-	BackendEmailResetBroadcastTemplate string
+	BackendEmailResetBroadcastTemplate  string
 	BackendEmailSendBroadcast           string
 
 	BackendOidcClients                    string
@@ -248,6 +249,7 @@ var Paths = func() PathsType {
 	p.BackendResetTestState = p.BackendApi + "/reset-test-state"
 	p.BackendCheckAuth = p.BackendApi + "/check-auth"
 	p.BackendHealth = p.BackendApi + "/health"
+	p.BackendBlogMarkChecked = p.BackendApi + "/blog/mark-checked"
 
 	p.BackendUsers = p.BackendApi + "/users"
 	p.BackendUsersSignOut = p.BackendUsers + "/sign-out"
