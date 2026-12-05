@@ -147,8 +147,8 @@ type RetentionPolicy struct {
 }
 
 type Dns01ChallengeInfo struct {
-	RecordName      string `json:"record_name"`
-	WildcardKeyAuth string `json:"wildcard_key_auth"`
+	RecordName    string   `json:"record_name"`
+	KeyAuthValues []string `json:"key_auth_values"`
 }
 
 type OidcAuthProviderDto struct {
