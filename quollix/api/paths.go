@@ -193,6 +193,16 @@ type PathsType struct {
 	BackendMaintenanceRetentionPolicySave   string
 	BackendMaintenanceTriggerMaintenanceJob string
 
+	BackendNetworking       string
+	BackendRedirects        string
+	BackendRedirectsList    string
+	BackendRedirectsAdd     string
+	BackendRedirectsDelete  string
+	BackendAppDomains       string
+	BackendAppDomainsList   string
+	BackendAppDomainsAdd    string
+	BackendAppDomainsDelete string
+
 	BackendIsDatabaseAvailable string
 }
 
@@ -396,6 +406,16 @@ var Paths = func() PathsType {
 	p.BackendMaintenanceRetentionPolicyRead = p.BackendMaintenance + "/read-retention-policy"
 	p.BackendMaintenanceRetentionPolicySave = p.BackendMaintenance + "/save-retention-policy"
 	p.BackendMaintenanceTriggerMaintenanceJob = p.BackendMaintenance + "/trigger-maintenance-job"
+
+	p.BackendNetworking = p.BackendApi + "/networking"
+	p.BackendRedirects = p.BackendNetworking + "/redirects"
+	p.BackendRedirectsList = p.BackendRedirects + "/list"
+	p.BackendRedirectsAdd = p.BackendRedirects + "/add"
+	p.BackendRedirectsDelete = p.BackendRedirects + "/delete"
+	p.BackendAppDomains = p.BackendNetworking + "/app-domains"
+	p.BackendAppDomainsList = p.BackendAppDomains + "/list"
+	p.BackendAppDomainsAdd = p.BackendAppDomains + "/add"
+	p.BackendAppDomainsDelete = p.BackendAppDomains + "/delete"
 
 	p.BackendIsDatabaseAvailable = p.BackendApi + "/is-database-available"
 

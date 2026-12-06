@@ -114,6 +114,24 @@ type MaintainerPublicKeyDeleteRequest struct {
 	Name string `json:"name" validate:"default"`
 }
 
+type RedirectDto struct {
+	SourceDomain string `json:"source_domain" validate:"domain"`
+	TargetDomain string `json:"target_domain" validate:"domain"`
+}
+
+type RedirectDeleteRequest struct {
+	SourceDomain string `json:"source_domain" validate:"domain"`
+}
+
+type AppDomainDto struct {
+	SourceDomain string `json:"source_domain" validate:"domain"`
+	AppName      string `json:"app_name" validate:"default"`
+}
+
+type AppDomainDeleteRequest struct {
+	SourceDomain string `json:"source_domain" validate:"domain"`
+}
+
 type SingleBool struct {
 	Value bool `json:"value"`
 }
