@@ -26,6 +26,9 @@ type PathsType struct {
 	FrontendLogs             string
 	FrontendMetrics          string
 	FrontendReports          string
+	FrontendNetworking       string
+	FrontendRedirects        string
+	FrontendAppDomains       string
 	FrontendAppSso           string
 	FrontendAppsWithSecrets  string
 	FrontendAppSecret        string
@@ -223,6 +226,9 @@ var Paths = func() PathsType {
 	p.FrontendLogs = "/logs"
 	p.FrontendMetrics = "/metrics"
 	p.FrontendReports = "/reports"
+	p.FrontendNetworking = "/networking"
+	p.FrontendRedirects = p.FrontendNetworking + "/redirects"
+	p.FrontendAppDomains = p.FrontendNetworking + "/app-domains"
 	p.FrontendAppSso = "/sso"
 	p.FrontendAppsWithSecrets = "/apps-with-secrets"
 	p.FrontendAppSecret = "/app-secret"
