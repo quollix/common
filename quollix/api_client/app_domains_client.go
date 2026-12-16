@@ -19,10 +19,10 @@ func (c *AppDomainsClient) List() ([]api.AppDomainDto, error) {
 	return appDomains, json.Unmarshal(body, &appDomains)
 }
 
-func (c *AppDomainsClient) Add(sourceDomain, appName string) error {
+func (c *AppDomainsClient) Add(sourceDomain, containerName string) error {
 	_, err := c.quollix.Parent.DoRequest(api.Paths.BackendAppDomainsAdd, api.AppDomainDto{
-		SourceDomain: sourceDomain,
-		AppName:      appName,
+		SourceDomain:  sourceDomain,
+		ContainerName: containerName,
 	})
 	return err
 }
