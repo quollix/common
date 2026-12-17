@@ -269,6 +269,22 @@ func TestDomainPath(t *testing.T) {
 	assertCases(t, FieldDomainPath, cases)
 }
 
+func TestAppContainerName(t *testing.T) {
+	cases := []testCaseType{
+		{"quollix_sampleapp_sampleapp", false},
+		{"abcdefghijklmnopqrst_abcdefghijklmnopqrst_abcdefghijklmnopqrst", false},
+		{"ab_sampleapp_sampleapp", true},
+		{"quollix_ab_sampleapp", true},
+		{"quollix_sampleapp_ab", true},
+		{"quollix_sampleapp_sampleapp_extra", true},
+		{"quollix2_sampleapp_sampleapp", true},
+		{"Quollix_sampleapp_sampleapp", true},
+		{"quollix-sampleapp-sampleapp", true},
+		{"abcdefghijklmnopqrstu_sampleapp_sampleapp", true},
+	}
+	assertCases(t, FieldAppContainerName, cases)
+}
+
 func TestBackupFolderPath(t *testing.T) {
 	cases := []testCaseType{
 		{"a", false},

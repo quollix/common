@@ -125,7 +125,7 @@ type RedirectDeleteRequest struct {
 
 type AppDomainDto struct {
 	SourceDomain  string `json:"source_domain" validate:"domain"`
-	ContainerName string `json:"container_name" validate:"default"`
+	ContainerName string `json:"container_name" validate:"app_container_name"`
 }
 
 type AppDomainDeleteRequest struct {

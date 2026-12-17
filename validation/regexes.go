@@ -17,6 +17,7 @@ var (
 	emailOrEmptyRegex     = `^$|` + emailRegex
 	domainRegex           = `^[A-Za-z0-9.-]{1,253}$`
 	domainPathRegex       = `^[A-Za-z0-9.-]{1,253}(/[A-Za-z0-9._-]+)*$`
+	appContainerNameRegex = `^[a-z]{3,20}_[a-z]{3,20}_[a-z]{3,20}$`
 	simpleSecretRegex     = NewSimpleRegex("a-f0-9", 64, 64)
 
 	defaultRegex = NewSimpleRegex("a-z0-9", 3, 20)
@@ -43,6 +44,7 @@ const (
 	FieldLoose            = "loose"
 	FieldDomain           = "domain"
 	FieldDomainPath       = "domain_path"
+	FieldAppContainerName = "app_container_name"
 	FieldBackupFolderPath = "backup_folder_path"
 	FieldOidcSubject      = "oidc_subject"
 	FieldOidcClaim        = "oidc_claim"
@@ -72,6 +74,7 @@ var ValidationMap = map[string]ValidationFunc{
 	FieldLoose:            NewGenericRegex(`^[A-Za-z0-9!@#$%^&*()_\-+=\.,:;\/\?\[\]\{\}\|~<>]{1,128}$`, "Invalid input. The content of the field %s contains unsupported symbols."),
 	FieldDomain:           NewGenericRegex(domainRegex, "Invalid input. The content of the field %s must be a valid domain without scheme, port, path, query, or fragment."),
 	FieldDomainPath:       NewGenericRegex(domainPathRegex, "Invalid input. The content of the field %s must be a valid domain with optional path, without scheme, port, query, or fragment."),
+	FieldAppContainerName: NewGenericRegex(appContainerNameRegex, "Invalid input. The content of the field %s must be an app container name in the format maintainer_app_service, with each part containing 3 to 20 lowercase letters."),
 	FieldBackupFolderPath: NewSimpleRegex("a-zA-Z0-9/._-", 1, 1000),
 	FieldOidcSubject:      NewOpaqueStringValidator(false, 512),
 	FieldOidcClaim:        NewOpaqueStringValidator(true, 1024),
